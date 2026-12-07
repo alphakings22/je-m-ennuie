@@ -18,7 +18,7 @@ body{margin:0;height:100%;font-family:"Nunito",system-ui,sans-serif;font-weight:
 #hearts i{position:absolute;bottom:-60px;color:var(--pink);opacity:.35;font-style:normal;animation:rise linear infinite}
 #app{position:relative;z-index:1;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:18px 18px 28px}
 #stage{width:100%;max-width:460px;margin:auto 0}
-#prog{display:flex;gap:8px;justify-content:center;margin:6px 0 14px;font-size:1.5rem;line-height:1}
+#prog{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px;font-size:1.1rem;line-height:1}
 #prog span{color:var(--bar);transition:color .3s}
 #prog span.on{color:var(--pink);animation:pop .5s}
 .screen{text-align:center}
@@ -41,9 +41,11 @@ button{font:inherit;font-weight:800;cursor:pointer}
 .btn.alt{background:var(--btn);color:var(--btnink);box-shadow:0 4px 14px rgba(120,20,70,.15)}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .bars{margin:18px auto 0;max-width:340px;text-align:left}
-.bar{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:10px;margin:7px 0;font-size:.9rem}
+.bar{display:grid;grid-template-columns:105px 1fr 40px;align-items:center;gap:10px;margin:7px 0;font-size:.9rem}
 .bar b{display:block;height:12px;border-radius:99px;background:var(--bar);overflow:hidden}
 .bar b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--pink2));width:0;transition:width .9s ease-out .3s}
+.bar em{font-style:normal;text-align:right;font-weight:800}
+.pct{font-family:"Bagel Fat One","Trebuchet MS",sans-serif;font-size:3.6rem;line-height:1;color:var(--pink);margin:0 0 .3em}
 .match{font-size:.98rem;opacity:.85}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--pink2);color:#fff;padding:12px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:5;font-weight:800}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -65,19 +67,30 @@ button:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
 <div id="toast" role="status"></div>
 <script>
 var Q=[
+{t:"Il/elle like la photo d’une personne inconnue. Ta réaction ?",o:[["Je vérifie qui c’est, discrètement","j"],["Je m’en fiche, on a confiance","c"],["Ça me fait mal en silence","s"],["Je lui fais payer par le silence","t"]]},
 {t:"Ton rendez-vous idéal ?",o:[["Un dîner aux chandelles","r"],["Un road trip improvisé","a"],["Une soirée film sous la couette","c"],["Un endroit où on se regarde sans parler","p"]]},
-{t:"Comment dis-tu « je t’aime » ?",o:[["Avec une lettre ou un long message","r"],["En organisant une surprise","a"],["En étant toujours là, simplement","c"],["Avec un regard qui dit tout","p"]]},
+{t:"Comment dis-tu « je t’aime » ?",o:[["Avec une lettre ou un long message","r"],["En organisant une surprise","a"],["Je pleure un peu, c’est plus fort que moi","s"],["Avec un regard qui dit tout","p"]]},
+{t:"Il/elle répond avec des heures de retard. Tu fais quoi ?",o:[["J’imagine déjà le pire","j"],["Je me demande si j’ai dit quelque chose de mal","s"],["Je continue ma journée, il/elle répondra","c"],["Je réponds en retard aussi, pour qu’il/elle comprenne","t"]]},
 {t:"Une dispute éclate. Ta réaction ?",o:[["J’écris ce que je ressens","r"],["Je ne lâche rien, je dis tout","p"],["On s’assoit et on en parle calmement","c"],["Je lance une blague pour détendre","a"]]},
 {t:"Ton message du matin idéal ?",o:[["Un poème ou une chanson","r"],["Un « tu me manques » direct","p"],["Un mème qui nous ressemble","c"],["Un plan pour la journée : on bouge !","a"]]},
-{t:"Ce qui te fait craquer ?",o:[["Les petites attentions","r"],["L’intensité","p"],["La complicité","c"],["L’audace","a"]]},
-{t:"Ton cadeau de rêve ?",o:[["Un souvenir fait main","r"],["Un billet pour partir demain","a"],["Une journée rien qu’à nous","c"],["Une déclaration devant tout le monde","p"]]}
+{t:"Ton ex est dans la même soirée que vous.",o:[["Je reste collé(e) à mon/ma partenaire","j"],["Je vais lui dire bonjour, normal","a"],["Je fais exprès de me montrer au top","t"],["Je suis mal à l’aise toute la soirée","s"]]},
+{t:"Ce qui te fait craquer ?",o:[["Les petites attentions","r"],["L’intensité","p"],["La douceur","s"],["La complicité","c"]]},
+{t:"Tu veux quelque chose et il/elle dit non.",o:[["Je boude jusqu’à ce qu’il/elle cède","t"],["On trouve un compromis","c"],["Je garde ça pour moi, mais j’ai de la peine","s"],["Je défends mon idée avec passion","p"]]},
+{t:"Ton cadeau de rêve ?",o:[["Un souvenir fait main","r"],["Un billet pour partir demain","a"],["Une journée rien qu’à nous","c"],["Une déclaration devant tout le monde","p"]]},
+{t:"Il/elle sort avec ses amis sans toi.",o:[["Je veux savoir où, avec qui et jusqu’à quelle heure","j"],["Super, j’en profite pour faire mes trucs","a"],["Aucun souci, je lui fais confiance","c"],["Je dis « vas-y », mais je le/la punis après","t"]]},
+{t:"Un film d’amour passe à la télé.",o:[["Je pleure à chaque scène","s"],["Je me vois dans le héros","r"],["Je préfère une série d’action avec mon amour","a"],["Je suis à fond, je crie sur l’écran","p"]]}
 ];
 var R={
 r:{e:"🌹",n:"Romantique",d:"Tu aimes avec des mots, des gestes et des détails. Pour toi, l’amour est un poème qui s’écrit tous les jours.",m:"Ton match idéal : un(e) Complice, qui sait t’écouter."},
 p:{e:"🔥",n:"Passionné(e)",d:"Tu aimes fort et sans demi-mesure. Avec toi, chaque émotion compte double.",m:"Ton match idéal : un(e) Romantique, pour adoucir le feu."},
 c:{e:"🤝",n:"Complice",d:"Pour toi, l’amour, c’est d’abord le meilleur ami qu’on ne quitte jamais. Fiable, drôle, apaisant.",m:"Ton match idéal : un(e) Aventurier(ère), pour pimenter le quotidien."},
-a:{e:"🚀",n:"Aventurier(ère)",d:"Avec toi, jamais de routine. L’amour est un voyage et c’est toi qui tiens le volant.",m:"Ton match idéal : un(e) Complice, pour poser les valises."}
+a:{e:"🚀",n:"Aventurier(ère)",d:"Avec toi, jamais de routine. L’amour est un voyage et c’est toi qui tiens le volant.",m:"Ton match idéal : un(e) Complice, pour poser les valises."},
+j:{e:"🕵️",n:"Jaloux(se)",d:"Tu aimes avec les yeux grands ouverts. Tu tiens tellement à l’autre que tu voudrais tout savoir, tout le temps.",m:"Ton match idéal : un(e) Complice, qui rassure sans effort."},
+s:{e:"🥺",n:"Sensible",d:"Tu ressens tout, tout de suite. Ton cœur capte le moindre changement d’humeur, et c’est une vraie force.",m:"Ton match idéal : un(e) Romantique, tendre et attentionné(e)."},
+t:{e:"😈",n:"Toxique (un peu)",d:"Tu as un côté tacticien : silences, petits tests, jeux d’esprit. Fais attention, ça fatigue vite l’autre !",m:"Ton match idéal : un(e) Complice, qui reste zen. Et dire les choses franchement te ferait du bien."}
 };
+var off={};Q.forEach(function(q){q.o.forEach(function(o){off[o[1]]=(off[o[1]]||0)+1})});
+
 var st=document.getElementById("stage"),pg=document.getElementById("prog"),i=0,sc,busy=false;
 var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -94,8 +107,8 @@ s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate
 
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
 
-function intro(){pg.hidden=true;i=0;sc={r:0,p:0,c:0,a:0};
-st.innerHTML='<div class="screen in"><div class="bigheart" aria-hidden="true">♥</div><h1>Quel type d’amoureux es-tu ?</h1><p>6 questions, une minute. Réponds avec le cœur, puis défie tes amis.</p><button class="go" id="go">Commencer</button></div>'}
+function intro(){pg.hidden=true;i=0;sc={r:0,p:0,c:0,a:0,j:0,s:0,t:0};
+st.innerHTML='<div class="screen in"><div class="bigheart" aria-hidden="true">♥</div><h1>Quel type d’amoureux es-tu ?</h1><p>12 questions, deux minutes. Réponds avec le cœur, puis défie tes amis.</p><button class="go" id="go">Commencer</button></div>'}
 
 function ask(){pg.hidden=false;
 pg.innerHTML=Q.map(function(_,k){return '<span class="'+(k<i?"on":"")+'">♥</span>'}).join("");
@@ -103,11 +116,14 @@ var q=Q[i];
 st.innerHTML='<div class="screen in"><p class="count">Question '+(i+1)+' sur '+Q.length+'</p><h2>'+q.t+'</h2><div class="opts">'+
 q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o[0]+'</button>'}).join("")+'</div></div>'}
 
-function end(){pg.hidden=true;
-var w="r";for(var k in sc){if(sc[k]>sc[w])w=k}
-var r=R[w],bars=["r","p","c","a"].map(function(k){return '<div class="bar"><span>'+R[k].n.split("(")[0]+'</span><b><i data-w="'+Math.round(sc[k]/Q.length*100)+'"></i></b></div>'}).join("");
-st.innerHTML='<div class="screen in"><div class="face">'+r.e+'</div><p class="count">Tu es plutôt</p><h1>'+r.n+'</h1><p>'+r.d+'</p><p class="match">'+r.m+'</p><div class="bars">'+bars+'</div><div class="row"><button class="btn" id="share">Partager</button><button class="btn alt" id="again">Rejouer</button></div></div>';
-st.dataset.res=w;
+function end(){pg.hidden=true;var w="r",P={};
+for(var k in sc){P[k]=Math.round(sc[k]/off[k]*100);if(P[k]>P[w])w=k}
+var r=R[w],ord=Object.keys(R).sort(function(x,y){return P[y]-P[x]}),
+bars=ord.map(function(k){return '<div class="bar"><span>'+R[k].n.split("(")[0]+'</span><b><i data-w="'+P[k]+'"></i></b><em>'+P[k]+'%</em></div>'}).join("");
+st.innerHTML='<div class="screen in"><div class="face">'+r.e+'</div><p class="count">Ton profil dominant</p><h1>'+r.n+'</h1><div class="pct" id="pct">0%</div><p>'+r.d+'</p><p class="match">'+r.m+'</p><div class="bars">'+bars+'</div><div class="row"><button class="btn" id="share">Partager</button><button class="btn alt" id="again">Rejouer</button></div></div>';
+st.dataset.res=w;st.dataset.pct=P[w];
+var n=0,el=document.getElementById("pct"),step=Math.max(1,Math.round(P[w]/30));
+var tm=setInterval(function(){n=Math.min(P[w],n+step);el.textContent=n+"%";if(n>=P[w])clearInterval(tm)},calm?0:30);
 setTimeout(function(){document.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.dataset.w+"%"})},50)}
 
 function pick(b,e){if(busy)return;busy=true;b.classList.add("picked");
@@ -117,7 +133,7 @@ setTimeout(function(){st.firstChild.classList.remove("in");st.firstChild.classLi
 setTimeout(function(){i++;busy=false;i<Q.length?ask():end()},300)},550)}
 
 function share(){var r=R[st.dataset.res];
-var text="Je suis "+r.n+" "+r.e+" ! Et toi, quel type d’amoureux es-tu ?";
+var text="Je suis "+r.n+" à "+st.dataset.pct+"% "+r.e+" ! Et toi, quel type d’amoureux es-tu ?";
 try{if(navigator.share){navigator.share({title:"Quel type d’amoureux es-tu ?",text:text,url:location.href}).catch(function(){});return}}catch(x){}
 try{navigator.clipboard.writeText(text+" "+location.href).then(function(){toast("Texte copié, colle-le à tes amis")},function(){toast("Copie impossible ici")})}catch(x){toast("Copie impossible ici")}}
 
