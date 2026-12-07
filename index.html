@@ -67,27 +67,29 @@ button:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
 <div id="toast" role="status"></div>
 <script>
 var Q=[
-{t:"Il/elle like la photo d’une personne inconnue. Ta réaction ?",o:[["Je vérifie qui c’est, discrètement","j"],["Je m’en fiche, on a confiance","c"],["Ça me fait mal en silence","s"],["Je lui fais payer par le silence","t"]]},
-{t:"Ton rendez-vous idéal ?",o:[["Un dîner aux chandelles","r"],["Un road trip improvisé","a"],["Une soirée film sous la couette","c"],["Un endroit où on se regarde sans parler","p"]]},
-{t:"Comment dis-tu « je t’aime » ?",o:[["Avec une lettre ou un long message","r"],["En organisant une surprise","a"],["Je pleure un peu, c’est plus fort que moi","s"],["Avec un regard qui dit tout","p"]]},
-{t:"Il/elle répond avec des heures de retard. Tu fais quoi ?",o:[["J’imagine déjà le pire","j"],["Je me demande si j’ai dit quelque chose de mal","s"],["Je continue ma journée, il/elle répondra","c"],["Je réponds en retard aussi, pour qu’il/elle comprenne","t"]]},
-{t:"Une dispute éclate. Ta réaction ?",o:[["J’écris ce que je ressens","r"],["Je ne lâche rien, je dis tout","p"],["On s’assoit et on en parle calmement","c"],["Je lance une blague pour détendre","a"]]},
-{t:"Ton message du matin idéal ?",o:[["Un poème ou une chanson","r"],["Un « tu me manques » direct","p"],["Un mème qui nous ressemble","c"],["Un plan pour la journée : on bouge !","a"]]},
-{t:"Ton ex est dans la même soirée que vous.",o:[["Je reste collé(e) à mon/ma partenaire","j"],["Je vais lui dire bonjour, normal","a"],["Je fais exprès de me montrer au top","t"],["Je suis mal à l’aise toute la soirée","s"]]},
-{t:"Ce qui te fait craquer ?",o:[["Les petites attentions","r"],["L’intensité","p"],["La douceur","s"],["La complicité","c"]]},
-{t:"Tu veux quelque chose et il/elle dit non.",o:[["Je boude jusqu’à ce qu’il/elle cède","t"],["On trouve un compromis","c"],["Je garde ça pour moi, mais j’ai de la peine","s"],["Je défends mon idée avec passion","p"]]},
-{t:"Ton cadeau de rêve ?",o:[["Un souvenir fait main","r"],["Un billet pour partir demain","a"],["Une journée rien qu’à nous","c"],["Une déclaration devant tout le monde","p"]]},
-{t:"Il/elle sort avec ses amis sans toi.",o:[["Je veux savoir où, avec qui et jusqu’à quelle heure","j"],["Super, j’en profite pour faire mes trucs","a"],["Aucun souci, je lui fais confiance","c"],["Je dis « vas-y », mais je le/la punis après","t"]]},
-{t:"Un film d’amour passe à la télé.",o:[["Je pleure à chaque scène","s"],["Je me vois dans le héros","r"],["Je préfère une série d’action avec mon amour","a"],["Je suis à fond, je crie sur l’écran","p"]]}
+{t:"Il/elle like la photo d’une personne inconnue. Ta réaction ?",o:[["Je vérifie qui c’est, discrètement","j"],["Je m’en fiche, je ne regarde même pas son téléphone","d"],["Ça me fait mal en silence","s"],["Je lui fais payer par le silence","t"]]},
+{t:"Ton rendez-vous idéal ?",o:[["Un dîner aux chandelles","r"],["Un road trip improvisé","a"],["Un endroit calme où je m’occupe de tout","h"],["Un endroit où on se regarde sans parler","p"]]},
+{t:"Comment dis-tu « je t’aime » ?",o:[["Avec une lettre ou un long message","r"],["Je ne suis pas très doué(e) pour le dire","d"],["Je pleure un peu, c’est plus fort que moi","s"],["En étant toujours là, simplement","c"]]},
+{t:"Il/elle répond avec des heures de retard. Tu fais quoi ?",o:[["J’imagine déjà le pire","j"],["Je me demande si j’ai dit quelque chose de mal","s"],["Pas de souci, j’ai ma vie à moi","d"],["Je réponds en retard aussi, pour qu’il/elle comprenne","t"]]},
+{t:"Une dispute éclate. Ta réaction ?",o:[["J’écris ce que je ressens","r"],["Je calme tout le monde et je protège l’autre","h"],["On s’assoit et on en parle calmement","c"],["Je lance une blague pour détendre","a"]]},
+{t:"Ton message du matin idéal ?",o:[["Un poème ou une chanson","r"],["Un « tu me manques » direct","p"],["Un mème qui nous ressemble","c"],["Rien : j’ai besoin d’espace le matin","d"]]},
+{t:"Ton ex est dans la même soirée que vous.",o:[["Je reste collé(e) à mon/ma partenaire","j"],["Je ne m’en occupe pas, c’est du passé","d"],["Je fais exprès de me montrer au top","t"],["Je suis mal à l’aise toute la soirée","s"]]},
+{t:"Ce qui te fait craquer ?",o:[["Les petites attentions","r"],["L’intensité","p"],["Quelqu’un qui me protège","h"],["La complicité","c"]]},
+{t:"Tu veux quelque chose et il/elle dit non.",o:[["Je boude jusqu’à ce qu’il/elle cède","t"],["Je dis « ok » et je passe à autre chose","d"],["Je garde ça pour moi, mais j’ai de la peine","s"],["Je défends mon idée avec passion","p"]]},
+{t:"Ton cadeau de rêve ?",o:[["Un souvenir fait main","r"],["Un billet pour partir demain","a"],["Un mot qui dit « je veille sur toi »","h"],["Une déclaration devant tout le monde","p"]]},
+{t:"Il/elle sort avec ses amis sans toi.",o:[["Je veux savoir où, avec qui et jusqu’à quelle heure","j"],["Super, j’en profite pour faire mes trucs","a"],["Je lui demande d’écrire en rentrant pour savoir qu’il/elle va bien","h"],["Je dis « vas-y », mais je le/la punis après","t"]]},
+{t:"Un film d’amour passe à la télé.",o:[["Je pleure à chaque scène","s"],["Je me vois dans le héros","r"],["Je préfère une série d’action avec mon amour","a"],["Je commente avec mon/ma partenaire, c’est notre moment","c"]]}
 ];
 var R={
-r:{e:"🌹",n:"Romantique",d:"Tu aimes avec des mots, des gestes et des détails. Pour toi, l’amour est un poème qui s’écrit tous les jours.",m:"Ton match idéal : un(e) Complice, qui sait t’écouter."},
-p:{e:"🔥",n:"Passionné(e)",d:"Tu aimes fort et sans demi-mesure. Avec toi, chaque émotion compte double.",m:"Ton match idéal : un(e) Romantique, pour adoucir le feu."},
-c:{e:"🤝",n:"Complice",d:"Pour toi, l’amour, c’est d’abord le meilleur ami qu’on ne quitte jamais. Fiable, drôle, apaisant.",m:"Ton match idéal : un(e) Aventurier(ère), pour pimenter le quotidien."},
-a:{e:"🚀",n:"Aventurier(ère)",d:"Avec toi, jamais de routine. L’amour est un voyage et c’est toi qui tiens le volant.",m:"Ton match idéal : un(e) Complice, pour poser les valises."},
-j:{e:"🕵️",n:"Jaloux(se)",d:"Tu aimes avec les yeux grands ouverts. Tu tiens tellement à l’autre que tu voudrais tout savoir, tout le temps.",m:"Ton match idéal : un(e) Complice, qui rassure sans effort."},
-s:{e:"🥺",n:"Sensible",d:"Tu ressens tout, tout de suite. Ton cœur capte le moindre changement d’humeur, et c’est une vraie force.",m:"Ton match idéal : un(e) Romantique, tendre et attentionné(e)."},
-t:{e:"😈",n:"Toxique (un peu)",d:"Tu as un côté tacticien : silences, petits tests, jeux d’esprit. Fais attention, ça fatigue vite l’autre !",m:"Ton match idéal : un(e) Complice, qui reste zen. Et dire les choses franchement te ferait du bien."}
+r:{e:"🌹",n:"Romantique",d:"Tu écris des messages de trois paragraphes à 2 h du matin. Les bougies, c’est toi qui les allumes.",m:"Ton match idéal : un(e) Complice, qui lit tes messages jusqu’au bout."},
+p:{e:"🔥",n:"Passionné(e)",d:"Tu aimes comme on joue une finale : à fond, sans mi-temps. Ton cœur n’a pas de mode économie d’énergie.",m:"Ton match idéal : un(e) Romantique, pour adoucir le feu."},
+c:{e:"🤝",n:"Complice",d:"Tu es le meilleur ami qui devient l’amour de sa vie. Avec toi, même les courses sont un rendez-vous.",m:"Ton match idéal : un(e) Aventurier(ère), pour pimenter le quotidien."},
+a:{e:"🚀",n:"Aventurier(ère)",d:"Tu proposes un road trip à minuit. Ton cœur a un GPS, mais il refuse de l’écouter.",m:"Ton match idéal : un(e) Complice, pour poser les valises."},
+j:{e:"🕵️",n:"Jaloux(se)",d:"Tu connais le planning de l’autre mieux que lui/elle. Respire : un like n’est pas une trahison !",m:"Ton match idéal : un(e) Complice, qui rassure sans effort."},
+s:{e:"🥺",n:"Sensible",d:"Un regard de travers et ton cœur fait trois saltos. Tu pleures devant les pubs, et tu l’assumes.",m:"Ton match idéal : un(e) Protecteur(trice), tendre et attentionné(e)."},
+t:{e:"😈",n:"Toxique (un peu)",d:"Silences stratégiques, messages « ok. », tests secrets… Tu joues aux échecs pendant que l’autre joue à l’amour.",m:"Ton match idéal : un(e) Complice, qui reste zen. Et dire les choses franchement te ferait du bien."},
+d:{e:"🧊",n:"Distant(e)",d:"Ton cœur a le mode avion activé en permanence. Tu aimes, mais en silence, et très, très loin.",m:"Ton match idéal : un(e) Protecteur(trice), qui t’approche sans te presser."},
+h:{e:"🛡️",n:"Protecteur(trice)",d:"Tu es le garde du corps du cœur de l’autre. Tu envoies « bien rentré(e) ? » avant même que la porte se ferme.",m:"Ton match idéal : un(e) Aventurier(ère), pour te faire lâcher un peu prise."}
 };
 var off={};Q.forEach(function(q){q.o.forEach(function(o){off[o[1]]=(off[o[1]]||0)+1})});
 
@@ -107,7 +109,7 @@ s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate
 
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
 
-function intro(){pg.hidden=true;i=0;sc={r:0,p:0,c:0,a:0,j:0,s:0,t:0};
+function intro(){pg.hidden=true;i=0;sc={r:0,p:0,c:0,a:0,j:0,s:0,t:0,d:0,h:0};
 st.innerHTML='<div class="screen in"><div class="bigheart" aria-hidden="true">♥</div><h1>Quel type d’amoureux es-tu ?</h1><p>12 questions, deux minutes. Réponds avec le cœur, puis défie tes amis.</p><button class="go" id="go">Commencer</button></div>'}
 
 function ask(){pg.hidden=false;
