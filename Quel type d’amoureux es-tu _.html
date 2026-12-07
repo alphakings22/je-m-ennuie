@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quel type d’amoureux es-tu ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff0f3;--bg2:#ffc9da;--ink:#4a0f3a;--btn:#ffffff;--btnink:#4a0f3a;--pink:#ff4d85;--pink2:#d81b60;--bar:rgba(74,15,58,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b0a31;--bg2:#6d1a58;--ink:#fff1f4;--btn:rgba(255,255,255,.12);--btnink:#fff1f4;--bar:rgba(255,255,255,.15)}}
+:root[data-theme="dark"]{--bg1:#2b0a31;--bg2:#6d1a58;--ink:#fff1f4;--btn:rgba(255,255,255,.12);--btnink:#fff1f4;--bar:rgba(255,255,255,.15)}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;font-family:"Nunito",system-ui,sans-serif;font-weight:600;color:var(--ink);background:var(--bg1) linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;-webkit-tap-highlight-color:transparent}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#hearts i{position:absolute;bottom:-60px;color:var(--pink);opacity:.35;font-style:normal;animation:rise linear infinite}
+#app{position:relative;z-index:1;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:18px 18px 28px}
+#stage{width:100%;max-width:460px;margin:auto 0}
+#prog{display:flex;gap:8px;justify-content:center;margin:6px 0 14px;font-size:1.5rem;line-height:1}
+#prog span{color:var(--bar);transition:color .3s}
+#prog span.on{color:var(--pink);animation:pop .5s}
+.screen{text-align:center}
+.screen.in{animation:inx .4s ease-out both}
+.screen.out{animation:outx .3s ease-in both}
+.bigheart{font-size:8.5rem;line-height:1;color:var(--pink);filter:drop-shadow(0 10px 24px rgba(255,77,133,.55));animation:beat 1.3s ease-in-out infinite}
+.face{font-size:6rem;line-height:1.1;animation:pop .7s both}
+h1,h2{font-family:"Bagel Fat One","Trebuchet MS",sans-serif;font-weight:400;margin:.3em 0 .4em;line-height:1.1}
+h1{font-size:2.3rem}
+h2{font-size:1.75rem}
+p{margin:.4em 0 1em;line-height:1.5;font-size:1.05rem}
+.count{font-size:.95rem;opacity:.75;margin:0}
+.opts{display:grid;gap:12px;margin-top:18px}
+button{font:inherit;font-weight:800;cursor:pointer}
+.opt{min-height:58px;padding:14px 18px;border-radius:20px;border:2px solid transparent;background:var(--btn);color:var(--btnink);font-size:1.05rem;text-align:left;box-shadow:0 4px 14px rgba(120,20,70,.15);transition:transform .15s,background .2s,color .2s}
+.opt:active{transform:scale(.97)}
+.opt.picked{background:var(--pink);color:#fff;animation:beat .5s}
+.go,.btn{border:0;border-radius:999px;padding:15px 30px;font-size:1.1rem;color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink2));box-shadow:0 8px 20px rgba(216,27,96,.4);transition:transform .15s}
+.go:active,.btn:active{transform:scale(.96)}
+.btn.alt{background:var(--btn);color:var(--btnink);box-shadow:0 4px 14px rgba(120,20,70,.15)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.bars{margin:18px auto 0;max-width:340px;text-align:left}
+.bar{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:10px;margin:7px 0;font-size:.9rem}
+.bar b{display:block;height:12px;border-radius:99px;background:var(--bar);overflow:hidden}
+.bar b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--pink2));width:0;transition:width .9s ease-out .3s}
+.match{font-size:.98rem;opacity:.85}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--pink2);color:#fff;padding:12px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:5;font-weight:800}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+button:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes inx{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes outx{to{opacity:0;transform:translateX(-40px)}}
+@keyframes rise{from{transform:translateY(0) rotate(0)}to{transform:translateY(-115vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){#hearts{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<div id="app">
+  <div id="prog" aria-hidden="true" hidden></div>
+  <main id="stage"></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+var Q=[
+{t:"Ton rendez-vous idéal ?",o:[["Un dîner aux chandelles","r"],["Un road trip improvisé","a"],["Une soirée film sous la couette","c"],["Un endroit où on se regarde sans parler","p"]]},
+{t:"Comment dis-tu « je t’aime » ?",o:[["Avec une lettre ou un long message","r"],["En organisant une surprise","a"],["En étant toujours là, simplement","c"],["Avec un regard qui dit tout","p"]]},
+{t:"Une dispute éclate. Ta réaction ?",o:[["J’écris ce que je ressens","r"],["Je ne lâche rien, je dis tout","p"],["On s’assoit et on en parle calmement","c"],["Je lance une blague pour détendre","a"]]},
+{t:"Ton message du matin idéal ?",o:[["Un poème ou une chanson","r"],["Un « tu me manques » direct","p"],["Un mème qui nous ressemble","c"],["Un plan pour la journée : on bouge !","a"]]},
+{t:"Ce qui te fait craquer ?",o:[["Les petites attentions","r"],["L’intensité","p"],["La complicité","c"],["L’audace","a"]]},
+{t:"Ton cadeau de rêve ?",o:[["Un souvenir fait main","r"],["Un billet pour partir demain","a"],["Une journée rien qu’à nous","c"],["Une déclaration devant tout le monde","p"]]}
+];
+var R={
+r:{e:"🌹",n:"Romantique",d:"Tu aimes avec des mots, des gestes et des détails. Pour toi, l’amour est un poème qui s’écrit tous les jours.",m:"Ton match idéal : un(e) Complice, qui sait t’écouter."},
+p:{e:"🔥",n:"Passionné(e)",d:"Tu aimes fort et sans demi-mesure. Avec toi, chaque émotion compte double.",m:"Ton match idéal : un(e) Romantique, pour adoucir le feu."},
+c:{e:"🤝",n:"Complice",d:"Pour toi, l’amour, c’est d’abord le meilleur ami qu’on ne quitte jamais. Fiable, drôle, apaisant.",m:"Ton match idéal : un(e) Aventurier(ère), pour pimenter le quotidien."},
+a:{e:"🚀",n:"Aventurier(ère)",d:"Avec toi, jamais de routine. L’amour est un voyage et c’est toi qui tiens le volant.",m:"Ton match idéal : un(e) Complice, pour poser les valises."}
+};
+var st=document.getElementById("stage"),pg=document.getElementById("prog"),i=0,sc,busy=false;
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+(function(){var h=document.getElementById("hearts");if(calm)return;
+for(var k=0;k<14;k++){var s=document.createElement("i");s.textContent="♥";
+s.style.left=Math.random()*100+"%";s.style.fontSize=(14+Math.random()*30)+"px";
+s.style.animationDuration=(9+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*15)+"s";h.appendChild(s)}})();
+
+function burst(x,y){if(calm)return;
+for(var k=0;k<9;k++){var s=document.createElement("span");s.textContent="♥";
+s.style.cssText="position:fixed;left:"+x+"px;top:"+y+"px;color:#ff4d85;font-size:"+(14+Math.random()*14)+"px;pointer-events:none;z-index:9";
+document.body.appendChild(s);var a=Math.random()*6.28,d=50+Math.random()*60;
+s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d-40)+"px) scale(.3)",opacity:0}],{duration:750,easing:"ease-out"}).onfinish=(function(el){return function(){el.remove()}})(s)}}
+
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+
+function intro(){pg.hidden=true;i=0;sc={r:0,p:0,c:0,a:0};
+st.innerHTML='<div class="screen in"><div class="bigheart" aria-hidden="true">♥</div><h1>Quel type d’amoureux es-tu ?</h1><p>6 questions, une minute. Réponds avec le cœur, puis défie tes amis.</p><button class="go" id="go">Commencer</button></div>'}
+
+function ask(){pg.hidden=false;
+pg.innerHTML=Q.map(function(_,k){return '<span class="'+(k<i?"on":"")+'">♥</span>'}).join("");
+var q=Q[i];
+st.innerHTML='<div class="screen in"><p class="count">Question '+(i+1)+' sur '+Q.length+'</p><h2>'+q.t+'</h2><div class="opts">'+
+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o[0]+'</button>'}).join("")+'</div></div>'}
+
+function end(){pg.hidden=true;
+var w="r";for(var k in sc){if(sc[k]>sc[w])w=k}
+var r=R[w],bars=["r","p","c","a"].map(function(k){return '<div class="bar"><span>'+R[k].n.split("(")[0]+'</span><b><i data-w="'+Math.round(sc[k]/Q.length*100)+'"></i></b></div>'}).join("");
+st.innerHTML='<div class="screen in"><div class="face">'+r.e+'</div><p class="count">Tu es plutôt</p><h1>'+r.n+'</h1><p>'+r.d+'</p><p class="match">'+r.m+'</p><div class="bars">'+bars+'</div><div class="row"><button class="btn" id="share">Partager</button><button class="btn alt" id="again">Rejouer</button></div></div>';
+st.dataset.res=w;
+setTimeout(function(){document.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.dataset.w+"%"})},50)}
+
+function pick(b,e){if(busy)return;busy=true;b.classList.add("picked");
+var r=b.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2);
+sc[Q[i].o[b.dataset.k][1]]++;
+setTimeout(function(){st.firstChild.classList.remove("in");st.firstChild.classList.add("out");
+setTimeout(function(){i++;busy=false;i<Q.length?ask():end()},300)},550)}
+
+function share(){var r=R[st.dataset.res];
+var text="Je suis "+r.n+" "+r.e+" ! Et toi, quel type d’amoureux es-tu ?";
+try{if(navigator.share){navigator.share({title:"Quel type d’amoureux es-tu ?",text:text,url:location.href}).catch(function(){});return}}catch(x){}
+try{navigator.clipboard.writeText(text+" "+location.href).then(function(){toast("Texte copié, colle-le à tes amis")},function(){toast("Copie impossible ici")})}catch(x){toast("Copie impossible ici")}}
+
+st.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.id==="go"){burst(e.clientX,e.clientY);ask()}
+else if(b.classList.contains("opt"))pick(b,e);
+else if(b.id==="again")intro();
+else if(b.id==="share")share()});
+intro();
+</script>
+</body>
+</html>
